@@ -1,0 +1,24 @@
+# Pocket-TTS STD local compose for standalone test only.
+# Central DC is the main compose. This file mirrors the same service.
+# English only in code, comments, logs.
+# All paths are relative. No absolute path in this file.
+services:
+  pocket-tts-std:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: pocket-tts-std
+    container_name: pocket-tts-std
+    ports:
+      - "9159:9159"
+    environment:
+      - SERVICE_PORT=9159
+      - CONFIG_PATH=config-english-std.yaml
+    volumes:
+      - ../model:model:ro
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.pocket-tts-std.rule=PathPrefix(`/tts/pocket-tts-std`)
+      - traefik.http.services.pocket-tts-std.loadbalancer.server.port=9159
+      - sablier.enable=true
+    restart: unless-stopped
